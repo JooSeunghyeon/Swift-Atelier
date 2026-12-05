@@ -6,11 +6,12 @@ public enum ResourceError: Error, Equatable {
 }
 
 public actor LimitedResource {
-    public let capacity: Int
+    public nonisolated let capacity: Int
     private var inFlight: Int = 0
     private var maxInFlight: Int = 0
     private var acceptedCount: Int = 0
     private var rejectedCount: Int = 0
+    private var completedCount: Int = 0
     private var startOrder: [Int] = []
     
     public init(capacity: Int) throws {
@@ -34,7 +35,9 @@ public actor LimitedResource {
     }
     
     public func release() {
+        precondition(inFlight > 0, "inFlight must be positive before release")
         inFlight -= 1
+        completedCount += 1
     }
     
     public func getMaxInFlight() -> Int {
@@ -55,5 +58,9 @@ public actor LimitedResource {
     
     public func getStartOrder() -> [Int] {
         return startOrder
+    }
+    
+    public func getCompletedCount() -> Int {
+        return completedCount
     }
 }

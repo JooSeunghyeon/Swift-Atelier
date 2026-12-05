@@ -3,12 +3,13 @@ import Foundation
 public func processSlidingWindow(
     items: [Int],
     resource: LimitedResource,
-    gate: Gate
+    gate: Gate,
+    recorder: CompletionRecorder? = nil
 ) async -> [Int] {
     guard items.isEmpty == false else {
         return []
     }
-    let capacity = await resource.capacity
+    let capacity = resource.capacity
     return await withTaskGroup(of: (Int, Int).self) { group in
         var nextIndex = 0
         while nextIndex < min(capacity, items.count) {
@@ -16,11 +17,14 @@ public func processSlidingWindow(
             group.addTask {
                 do {
                     try await resource.acquire(index: index)
+                    await gate.waitFor(index: index)
+                    await resource.release()
+                    let value = items[index] * 2
+                    await recorder?.record(index: index, value: value)
+                    return (index, value)
                 } catch {
+                    return (index, -1)
                 }
-                await gate.waitFor(index: index)
-                await resource.release()
-                return (index, items[index] * 2)
             }
             nextIndex += 1
         }
@@ -32,11 +36,14 @@ public func processSlidingWindow(
                 group.addTask {
                     do {
                         try await resource.acquire(index: index)
+                        await gate.waitFor(index: index)
+                        await resource.release()
+                        let value = items[index] * 2
+                        await recorder?.record(index: index, value: value)
+                        return (index, value)
                     } catch {
+                        return (index, -1)
                     }
-                    await gate.waitFor(index: index)
-                    await resource.release()
-                    return (index, items[index] * 2)
                 }
                 nextIndex += 1
             }

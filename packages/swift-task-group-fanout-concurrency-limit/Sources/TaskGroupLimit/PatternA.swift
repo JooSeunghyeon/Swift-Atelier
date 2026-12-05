@@ -3,23 +3,27 @@ import Foundation
 public func processUnlimitedFanOut(
     items: [Int],
     resource: LimitedResource,
-    gate: Gate
-) async -> [Int] {
-    await withTaskGroup(of: (Int, Int).self) { group in
+    gate: Gate,
+    recorder: CompletionRecorder? = nil
+) async -> [ItemOutcome] {
+    await withTaskGroup(of: ItemOutcome.self) { group in
         for (index, item) in items.enumerated() {
             group.addTask {
                 do {
                     try await resource.acquire(index: index)
+                    await gate.waitFor(index: index)
+                    await resource.release()
+                    let value = item * 2
+                    await recorder?.record(index: index, value: value)
+                    return .done(index: index, value: value)
                 } catch {
+                    return .rejected(index: index)
                 }
-                await gate.waitFor(index: index)
-                await resource.release()
-                return (index, item * 2)
             }
         }
-        var results: [Int] = []
-        for await (_, value) in group {
-            results.append(value)
+        var results: [ItemOutcome] = []
+        for await outcome in group {
+            results.append(outcome)
         }
         return results
     }

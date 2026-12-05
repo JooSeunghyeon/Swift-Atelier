@@ -3,11 +3,12 @@ import Foundation
 public actor Gate {
     private var continuations: [Int: CheckedContinuation<Void, Never>] = [:]
     private var released: Set<Int> = []
+    private var releasedAll: Bool = false
     
     public init() {}
     
     public func waitFor(index: Int) async {
-        if released.contains(index) {
+        if released.contains(index) || releasedAll {
             return
         }
         await withCheckedContinuation { continuation in
@@ -23,6 +24,7 @@ public actor Gate {
     }
     
     public func releaseAll() {
+        releasedAll = true
         for (index, continuation) in continuations {
             released.insert(index)
             continuation.resume()

@@ -3,12 +3,13 @@ import Foundation
 public func processChunkedBatch(
     items: [Int],
     resource: LimitedResource,
-    gate: Gate
+    gate: Gate,
+    recorder: CompletionRecorder? = nil
 ) async -> [Int] {
     guard items.isEmpty == false else {
         return []
     }
-    let capacity = await resource.capacity
+    let capacity = resource.capacity
     var allResults: [Int] = []
     var index = 0
     while index < items.count {
@@ -21,11 +22,14 @@ public func processChunkedBatch(
                 group.addTask {
                     do {
                         try await resource.acquire(index: itemIndex)
+                        await gate.waitFor(index: itemIndex)
+                        await resource.release()
+                        let value = item * 2
+                        await recorder?.record(index: itemIndex, value: value)
+                        return (itemIndex, value)
                     } catch {
+                        return (itemIndex, -1)
                     }
-                    await gate.waitFor(index: itemIndex)
-                    await resource.release()
-                    return (itemIndex, item * 2)
                 }
             }
             var chunkResults: [(Int, Int)] = []
