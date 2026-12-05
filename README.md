@@ -13,3 +13,4 @@
 - [swift-task-local-context-propagation](packages/swift-task-local-context-propagation/README.md): Swift TaskLocal 값이 자식·Task{}에는 전파되고 Task.detached·저장된 콜백에서는 끊기는 지점과 명시 캡처 설계를 비교하는 예제
 - [swift-enum-raw-value-persistence](packages/swift-enum-raw-value-persistence/README.md): Swift enum rawValue 영속성 호환 테스트: 저장된 Int rawValue가 있는 상태에서 enum에 case를 중간에 끼워 넣을 때 암묵적 Int rawValue는 뒤 case들의 값이 밀려 옛 데이터가 조용히 다른 case로 해석되는 지점과, 명시 Int rawValue·String rawValue·unknown 보존 래퍼 설계를 비교하는 예제
 - [swift-array-slice-index-rebase-retention](packages/swift-array-slice-index-rebase-retention/README.md): ArraySlice가 원본 배열과 인덱스·버퍼를 공유하여 0 기반 접근 시 잘못된 원소를 읽고, 작은 슬라이스가 큰 버퍼 전체를 유지하는 문제를 관찰하고, startIndex 기반 접근과 Array(slice) 재기반 설계를 비교하는 예제
+- [swift-task-group-fanout-concurrency-limit](packages/swift-task-group-fanout-concurrency-limit/README.md): TaskGroup에서 항목을 동시 처리할 때 무제한 fan-out과 완료 순서 의존의 문제를 확인하고, 청크 배치와 슬라이딩 윈도 + 인덱스 태그 설계로 한도와 순서를 함께 지키는 패턴을 비교하는 예제
