@@ -7,10 +7,10 @@ struct CheckRunner {
     
     mutating func verify(_ condition: Bool, _ message: String) {
         if !condition {
-            print("✗ \(message)")
+            print("FAIL: \(message)")
             allPassed = false
         } else {
-            print("✓ \(message)")
+            print("PASS: \(message)")
         }
     }
 }
@@ -79,10 +79,6 @@ if case let .applied(result) = outcomeA {
     }
     
     print("\n## 비교 술어: 기본 Equatable vs id 술어")
-    struct Row: Equatable, Hashable {
-        let id: Int
-        let name: String
-    }
     
     let oldRows = [Row(id: 1, name: "a"), Row(id: 2, name: "b"), Row(id: 3, name: "c")]
     let newRowsSame = [Row(id: 1, name: "a"), Row(id: 2, name: "B"), Row(id: 3, name: "c")]

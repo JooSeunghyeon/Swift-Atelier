@@ -52,7 +52,7 @@ public func applyInsertionsFirst<Element>(
 ) -> ApplyOutcome<Element> {
     var result = base
     var step = 0
-    for change in difference.insertions {
+    for change in difference {
         if case let .insert(offset, element, _) = change {
             guard offset >= 0 && offset <= result.count else {
                 return .indexOutOfRange(step: step, offset: offset)
@@ -61,7 +61,7 @@ public func applyInsertionsFirst<Element>(
             step += 1
         }
     }
-    for change in difference.removals {
+    for change in difference {
         if case let .remove(offset, _, _) = change {
             guard offset >= 0 && offset < result.count else {
                 return .indexOutOfRange(step: step, offset: offset)

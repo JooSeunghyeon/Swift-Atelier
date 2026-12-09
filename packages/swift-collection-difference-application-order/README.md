@@ -78,34 +78,34 @@ main.swift에서 모든 전략과 비교 술어 사례를 실행하고 결과를
 === Swift CollectionDifference 적용 순서 및 비교 술어 설계 ===
 
 ## 전략 A - 나열 순서 (올바른 설계)
-✓ 전략 A 첫 번째 사례 성공: ["a", "c", "b", "e"]
+PASS: 전략 A 첫 번째 사례 성공: ["a", "c", "b", "e"]
 
 ## 전략 B - 역순 (실패 설계)
-✓ 전략 B 첫 번째 사례 실패 (예상): ["a", "b", "c", "d"]
+PASS: 전략 B 첫 번째 사례 실패 (예상): ["a", "b", "c", "d"]
 
 ## 전략 C - 삽입 먼저 (실패 설계)
-✓ 전략 C 첫 번째 사례 실패 (예상): ["a", "b", "e", "d"]
+PASS: 전략 C 첫 번째 사례 실패 (예상): ["a", "b", "c", "d"]
 
 ## 전략 D - 재정렬 (실패 설계)
-✓ 전략 D 범위 밖 접근 (예상): step 2, offset 2
+PASS: 전략 D 범위 밖 접근 (예상): step 2, offset 2
 
 ## 전략 E - stdlib applying
-✓ stdlib applying 성공: ["a", "c", "b", "e"]
-✓ stdlib applying 짧은 기준 cannotApply (예상)
+PASS: stdlib applying 성공: ["a", "c", "b", "e"]
+PASS: stdlib applying 짧은 기준 cannotApply (예상)
 
 ## 비교 술어: 기본 Equatable vs id 술어
-✓ 기본 Equatable: 내용 변경 감지 (diff count 2)
-✓ id 술어: 내용 변경 무시 (diff count 0)
-✓ id 술어 적용: 옛 내용 유지 (b)
+PASS: 기본 Equatable: 내용 변경 감지 (diff count 2)
+PASS: id 술어: 내용 변경 무시 (diff count 0)
+PASS: id 술어 적용: 옛 내용 유지 (b)
 
 ## 보정 F - 이동+내용 갱신
-✓ 보정 F 이동+내용 갱신 성공: [DifferenceOrderDemo.(unknown context at $564a671ffa18).(unknown context at $564a671ffa5c).Row(id: 2, name: "B"), DifferenceOrderDemo.(unknown context at $564a671ffa18).(unknown context at $564a671ffa5c).Row(id: 1, name: "a"), DifferenceOrderDemo.(unknown context at $564a671ffa18).(unknown context at $564a671ffa5c).Row(id: 3, name: "c")]
+PASS: 보정 F 이동+내용 갱신 성공: [(2:B), (1:a), (3:c)]
 
 ## 경계 케이스
-✓ 빈 old 삽입: ["a", "b"]
-✓ 빈 new 삭제: 개수 0
-✓ 같은 목록 빈 diff
-✓ 중복 원소 성공: ["x", "y", "x", "x"]
+PASS: 빈 old 삽입: ["a", "b"]
+PASS: 빈 new 삭제: 개수 0
+PASS: 같은 목록 빈 diff
+PASS: 중복 원소 성공: ["x", "y", "x", "x"]
 
 ALL_CHECKS_PASSED
 ```
@@ -124,11 +124,11 @@ diff 나열 순서:
 
 | 전략 | 결과 | 목표 일치 |
 |------|------|-----------|
-| A. 나열 순서 | ["a","c","b","e"] | ✓ |
-| B. 역순 | ["a","b","c","d"] | ✗ |
-| C. 삽입 먼저 | ["a","b","e","d"] | ✗ |
-| D. 재정렬 | indexOutOfRange(step: 2, offset: 2) | ✗ |
-| E. stdlib applying | ["a","c","b","e"] | ✓ |
+| A. 나열 순서 | ["a","c","b","e"] | 성공 |
+| B. 역순 | ["a","b","c","d"] | 실패 |
+| C. 삽입 먼저 | ["a","b","c","d"] | 실패 |
+| D. 재정렬 | indexOutOfRange(step: 2, offset: 2) | 실패 |
+| E. stdlib applying | ["a","c","b","e"] | 성공 |
 
 **두 번째 사례:** `["a","b","c"]` -> `["c","b","a"]`
 
@@ -140,14 +140,14 @@ diff 나열 순서:
 
 | 전략 | 결과 | 목표 일치 |
 |------|------|-----------|
-| A. 나열 순서 | ["c","b","a"] | ✓ |
-| B. 역순 | ["b","a","c"] | ✗ |
+| A. 나열 순서 | ["c","b","a"] | 성공 |
+| B. 역순 | ["b","a","c"] | 실패 |
 
 **세 번째 사례:** `["1","2","3","4","5"]` -> `["5","1","2"]`
 
 | 전략 | 결과 | 목표 일치 |
 |------|------|-----------|
-| A. 나열 순서 | ["5","1","2"] | ✓ |
+| A. 나열 순서 | ["5","1","2"] | 성공 |
 
 **관찰 패턴:**
 - diff의 나열 순서는 삭제가 offset 내림차순, 그 뒤 삽입이 offset 오름차순으로 이어진다
@@ -190,12 +190,12 @@ diff 나열 순서:
 
 | 전략 | 순서 보존 | 범위 안전 | stdlib | 비고 |
 |------|-----------|-----------|--------|------|
-| A. 나열 순서 | ✓ | ✓ | - | 올바른 설계 |
-| B. 역순 | ✗ | ✓ | - | 실패 설계 |
-| C. 삽입 먼저 | ✗ | ✓ | - | 실패 설계 |
-| D. 재정렬 | ✗ | ✗ | - | 범위 밖 접근 |
-| E. stdlib applying | ✓ | ✓ | ✓ | nil 처리 필요 |
-| F. 이동+내용 갱신 | ✓ | ✓ | - | id 술어 보정 |
+| A. 나열 순서 | 성공 | 성공 | - | 올바른 설계 |
+| B. 역순 | 실패 | 성공 | - | 실패 설계 |
+| C. 삽입 먼저 | 실패 | 성공 | - | 실패 설계 |
+| D. 재정렬 | 실패 | 실패 | - | 범위 밖 접근 |
+| E. stdlib applying | 성공 | 성공 | 사용 | nil 처리 필요 |
+| F. 이동+내용 갱신 | 성공 | 성공 | - | id 술어 보정 |
 
 ## 헷갈리는 점
 
@@ -219,7 +219,29 @@ id만 비교하므로 `(2,b)`와 `(2,B)`가 같은 원소다. 위치가 같으�
 
 applying은 차이만 반영하므로 옛 내용 `(2,b)`가 유지된다.
 
-### 4. 보정 F는 어떻게 작동하는가
+### 4. difference.removals와 insertions는 나열 순서와 다른가
+
+예: `["a","b","c","d"]` -> `["a","c","b","e"]`
+
+나열 순서 (for change in difference):
+- remove(3, d)
+- remove(1, b)
+- insert(2, b)
+- insert(3, e)
+
+difference.removals:
+- remove(1, b)
+- remove(3, d)
+
+difference.insertions:
+- insert(2, b)
+- insert(3, e)
+
+removals와 insertions는 offset 오름차순으로 정렬되어 있다. 나열 순서와 다르다.
+
+전략 C (삽입 먼저)는 나열 순서에서 삽입만 골라 먼저, 삭제만 골라 나중에 적용한다. difference.insertions / difference.removals를 사용하면 순서가 달라져 실패한다.
+
+### 5. 보정 F는 어떻게 작동하는가
 
 1. id 술어 diff를 적용하여 순서를 맞춘다
 2. 각 위치에서 id가 같은 원소를 새 값으로 교체한다

@@ -46,6 +46,7 @@ struct DifferenceOrderTests {
             return
         }
         #expect(result != new)
+        #expect(result == ["a","b","c","d"])
     }
     
     @Test("나열 순서 적용: 두 번째 사례 성공")
@@ -123,10 +124,6 @@ struct DifferenceOrderTests {
     
     @Test("비교 술어: 기본 Equatable은 내용 변경 감지")
     func testPredicateDefaultEquatableDetectsContentChange() {
-        struct Row: Equatable {
-            let id: Int
-            let name: String
-        }
         let old = [Row(id: 1, name: "a"), Row(id: 2, name: "b"), Row(id: 3, name: "c")]
         let new = [Row(id: 1, name: "a"), Row(id: 2, name: "B"), Row(id: 3, name: "c")]
         let diff = new.difference(from: old)
@@ -136,10 +133,6 @@ struct DifferenceOrderTests {
     
     @Test("비교 술어: id 술어는 내용 변경 무시")
     func testPredicateIdPredicateIgnoresContentChange() {
-        struct Row: Equatable {
-            let id: Int
-            let name: String
-        }
         let old = [Row(id: 1, name: "a"), Row(id: 2, name: "b"), Row(id: 3, name: "c")]
         let new = [Row(id: 1, name: "a"), Row(id: 2, name: "B"), Row(id: 3, name: "c")]
         let diff = new.difference(from: old, by: { $0.id == $1.id })
@@ -149,10 +142,6 @@ struct DifferenceOrderTests {
     
     @Test("비교 술어: id 술어 적용은 옛 내용 유지")
     func testPredicateIdPredicateKeepsOldContent() {
-        struct Row: Equatable {
-            let id: Int
-            let name: String
-        }
         let old = [Row(id: 1, name: "a"), Row(id: 2, name: "b"), Row(id: 3, name: "c")]
         let new = [Row(id: 1, name: "a"), Row(id: 2, name: "B"), Row(id: 3, name: "c")]
         let diff = new.difference(from: old, by: { $0.id == $1.id })
@@ -167,10 +156,6 @@ struct DifferenceOrderTests {
     
     @Test("내용 갱신 적용: id 술어 이동+내용 갱신")
     func testApplyWithContentUpdate() {
-        struct Row: Equatable, Hashable {
-            let id: Int
-            let name: String
-        }
         let old = [Row(id: 1, name: "a"), Row(id: 2, name: "b"), Row(id: 3, name: "c")]
         let new = [Row(id: 2, name: "B"), Row(id: 1, name: "a"), Row(id: 3, name: "c")]
         let diff = new.difference(from: old, by: { $0.id == $1.id }).inferringMoves()
@@ -275,14 +260,12 @@ struct DifferenceOrderTests {
         let diff = new.difference(from: old)
         
         let outcome = applyRegroupedRemovesAscendingInsertsDescending(diff, to: old)
-        switch outcome {
-        case .applied(let result):
-            #expect(result != new)
-        case .indexOutOfRange:
-            break
-        case .cannotApply:
-            Issue.record("예상치 못한 cannotApply")
+        guard case .indexOutOfRange(let step, let offset) = outcome else {
+            Issue.record("indexOutOfRange이어야 함")
+            return
         }
+        #expect(step == 2)
+        #expect(offset == 2)
     }
     
     @Test("세 번째 사례: 나열 순서 성공")
@@ -357,10 +340,6 @@ struct DifferenceOrderTests {
     
     @Test("내용 갱신: 빈 diff도 내용 갱신")
     func testContentUpdateWithEmptyDiff() {
-        struct Row: Equatable, Hashable {
-            let id: Int
-            let name: String
-        }
         let old = [Row(id: 1, name: "a"), Row(id: 2, name: "b")]
         let new = [Row(id: 1, name: "A"), Row(id: 2, name: "B")]
         let diff = new.difference(from: old, by: { $0.id == $1.id })
