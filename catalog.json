@@ -42,5 +42,9 @@
   {
     "folder": "swift-collection-difference-application-order",
     "summary": "CollectionDifference 적용 순서와 비교 술어 설계: 나열 순서 적용만 올바르고 역순·재정렬은 실패하며, id 술어는 내용 변경을 무시하므로 적용 후 내용 갱신이 필요한 지점을 확인하는 예제"
+  },
+  {
+    "folder": "swift-mutex-compound-operation-atomicity",
+    "summary": "Synchronization.Mutex로 잔액 같은 공유 상태를 보호할 때 읽기·쓰기 분리로 갱신이 유실되는 지점과, 한 번의 withLock 판단+갱신·트랜잭션 롤백·중첩 잠금 설계를 비교하는 예제"
   }
 ]
