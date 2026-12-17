@@ -1,8 +1,10 @@
 /// Correct design: iteratively unlink uniquely referenced successors so each
 /// `deinit` stays at constant stack depth. Shared successors are left intact.
 ///
-/// Uniqueness is checked on the `Optional` holder itself. Binding the class
-/// into a second local first would keep an extra retain and make the check fail.
+/// Uniqueness is checked on the `Optional` holder itself.
+/// Observed on Swift 6.3 Linux x86_64 with
+/// `var cur = next; next = nil; while var n = cur, isKnownUniquelyReferenced(&n) { ... }`:
+/// debug (`swiftc`, no `-O`) for 1000 nodes → maxDepth 1000; release (`swiftc -O`) → maxDepth 2.
 public final class IterativeChainNode {
     public let value: Int
     public var next: IterativeChainNode?

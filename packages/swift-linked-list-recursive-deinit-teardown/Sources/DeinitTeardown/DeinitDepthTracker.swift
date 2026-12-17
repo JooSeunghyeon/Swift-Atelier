@@ -18,4 +18,10 @@ public final class DeinitDepthTracker {
     public func leaveDeinit() {
         currentDepth -= 1
     }
+
+    /// Counts a `deinit` without adjusting nested depth (for nodes that do not
+    /// release `next` inside `deinit`).
+    public func recordDeinitCountOnly() {
+        deinitCount += 1
+    }
 }

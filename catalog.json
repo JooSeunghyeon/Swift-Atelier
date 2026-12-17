@@ -49,6 +49,6 @@
   },
   {
     "folder": "swift-linked-list-recursive-deinit-teardown",
-    "summary": "긴 단일 연결 리스트에서 ARC 재귀 deinit 중첩으로 스택이 넘치는 지점과, 유일성 검사 반복 해제·공유 꼬리 보존·배열 인덱스 아레나 해제를 비교하는 예제"
+    "summary": "연결 리스트 deinit에서 next를 직접 놓을 때 중첩 해제로 스택이 넘치는 지점과, deinit 없음·next 미접촉·유일성 검사 반복 해제·공유 꼬리·배열 아레나를 비교하는 예제"
   }
 ]

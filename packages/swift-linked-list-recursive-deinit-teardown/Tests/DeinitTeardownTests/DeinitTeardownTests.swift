@@ -190,6 +190,20 @@ struct DeinitTeardownTests {
         #expect(second.deinitCount == 3)
     }
 
+    @Test("CountingOnlyChainNode는 next를 건드리지 않고 deinit 횟수만 센다")
+    func testCountingOnlyReleaseCountsWithoutDepth() {
+        let measured = ChainBuilders.measureCountingOnlyRelease(length: 1000)
+        #expect(measured.deinitCount == 1000)
+        #expect(measured.maxDepth == 0)
+    }
+
+    @Test("길이 0 Plain·CountingOnly 빌더는 nil을 반환한다")
+    func testPlainAndCountingBuildersReturnNilForZeroLength() {
+        let tracker = DeinitDepthTracker()
+        #expect(ChainBuilders.buildPlainChain(length: 0) == nil)
+        #expect(ChainBuilders.buildCountingOnlyChain(length: 0, tracker: tracker) == nil)
+    }
+
 #if canImport(Glibc) || canImport(Darwin)
     @Test("재귀 해제 대량 체인은 자식 프로세스에서 실패로 종료한다")
     func testRecursiveReleaseLargeChainExitsInChildProcess() async {
@@ -200,6 +214,23 @@ struct DeinitTeardownTests {
             )
             head = nil
             _ = head
+        }
+    }
+
+    @Test("PlainChainNode 1000000개 해제는 자식 프로세스에서 정상 종료한다")
+    func testPlainChainOneMillionExitsSuccessfully() async {
+        await #expect(processExitsWith: .success) {
+            ChainBuilders.releasePlainChain(length: 1_000_000)
+        }
+    }
+
+    @Test("CountingOnlyChainNode 1000000개 해제는 자식 프로세스에서 정상 종료한다")
+    func testCountingOnlyChainOneMillionExitsSuccessfully() async {
+        await #expect(processExitsWith: .success) {
+            let measured = ChainBuilders.measureCountingOnlyRelease(length: 1_000_000)
+            if measured.deinitCount != 1_000_000 {
+                fatalError("counting-only deinitCount mismatch")
+            }
         }
     }
 #endif

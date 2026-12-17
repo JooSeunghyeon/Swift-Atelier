@@ -61,6 +61,61 @@ public enum ChainBuilders {
         return head
     }
 
+    public static func buildPlainChain(
+        length: Int,
+        valueOffset: Int = 0
+    ) -> PlainChainNode? {
+        guard length > 0 else {
+            return nil
+        }
+        let head = PlainChainNode(value: valueOffset)
+        var current = head
+        var index = 1
+        while index < length {
+            let node = PlainChainNode(value: valueOffset + index)
+            current.next = node
+            current = node
+            index += 1
+        }
+        return head
+    }
+
+    public static func buildCountingOnlyChain(
+        length: Int,
+        tracker: DeinitDepthTracker,
+        valueOffset: Int = 0
+    ) -> CountingOnlyChainNode? {
+        guard length > 0 else {
+            return nil
+        }
+        let head = CountingOnlyChainNode(value: valueOffset, tracker: tracker)
+        var current = head
+        var index = 1
+        while index < length {
+            let node = CountingOnlyChainNode(value: valueOffset + index, tracker: tracker)
+            current.next = node
+            current = node
+            index += 1
+        }
+        return head
+    }
+
+    public static func measureCountingOnlyRelease(
+        length: Int
+    ) -> (maxDepth: Int, deinitCount: Int) {
+        let tracker = DeinitDepthTracker()
+        var head = buildCountingOnlyChain(length: length, tracker: tracker)
+        head = nil
+        _ = head
+        return (tracker.maxDepth, tracker.deinitCount)
+    }
+
+    public static func releasePlainChain(length: Int) {
+        var head = buildPlainChain(length: length)
+        head = nil
+        _ = head
+    }
+
     public static func measureRecursiveRelease(
         length: Int
     ) -> (maxDepth: Int, deinitCount: Int) {
