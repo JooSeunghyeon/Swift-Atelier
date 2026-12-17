@@ -46,5 +46,9 @@
   {
     "folder": "swift-mutex-compound-operation-atomicity",
     "summary": "Synchronization.Mutex로 잔액 같은 공유 상태를 보호할 때 읽기·쓰기 분리로 갱신이 유실되는 지점과, 한 번의 withLock 판단+갱신·트랜잭션 롤백·중첩 잠금 설계를 비교하는 예제"
+  },
+  {
+    "folder": "swift-linked-list-recursive-deinit-teardown",
+    "summary": "긴 단일 연결 리스트에서 ARC 재귀 deinit 중첩으로 스택이 넘치는 지점과, 유일성 검사 반복 해제·공유 꼬리 보존·배열 인덱스 아레나 해제를 비교하는 예제"
   }
 ]

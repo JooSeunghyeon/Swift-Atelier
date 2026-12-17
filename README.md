@@ -16,3 +16,4 @@
 - [swift-task-group-fanout-concurrency-limit](packages/swift-task-group-fanout-concurrency-limit/README.md): TaskGroup에서 항목을 동시 처리할 때 무제한 fan-out과 완료 순서 의존의 문제를 확인하고, 청크 배치와 슬라이딩 윈도 + 인덱스 태그 설계로 한도와 순서를 함께 지키는 패턴을 비교하는 예제
 - [swift-collection-difference-application-order](packages/swift-collection-difference-application-order/README.md): CollectionDifference 적용 순서와 비교 술어 설계: 나열 순서 적용만 올바르고 역순·재정렬은 실패하며, id 술어는 내용 변경을 무시하므로 적용 후 내용 갱신이 필요한 지점을 확인하는 예제
 - [swift-mutex-compound-operation-atomicity](packages/swift-mutex-compound-operation-atomicity/README.md): Synchronization.Mutex로 잔액 같은 공유 상태를 보호할 때 읽기·쓰기 분리로 갱신이 유실되는 지점과, 한 번의 withLock 판단+갱신·트랜잭션 롤백·중첩 잠금 설계를 비교하는 예제
+- [swift-linked-list-recursive-deinit-teardown](packages/swift-linked-list-recursive-deinit-teardown/README.md): 긴 단일 연결 리스트에서 ARC 재귀 deinit 중첩으로 스택이 넘치는 지점과, 유일성 검사 반복 해제·공유 꼬리 보존·배열 인덱스 아레나 해제를 비교하는 예제
