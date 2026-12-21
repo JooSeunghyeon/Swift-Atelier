@@ -50,5 +50,9 @@
   {
     "folder": "swift-linked-list-recursive-deinit-teardown",
     "summary": "연결 리스트 deinit에서 next를 직접 놓을 때 중첩 해제로 스택이 넘치는 지점과, deinit 없음·next 미접촉·유일성 검사 반복 해제·공유 꼬리·배열 아레나를 비교하는 예제"
+  },
+  {
+    "folder": "swift-binary-buffer-unaligned-load-endian-parsing",
+    "summary": "UnsafeRawBufferPointer 비정렬 load 트랩·loadUnaligned·네트워크 엔디안·Data 슬라이스 startIndex 버그와 경계 검사 BinaryFrameReader 설계를 비교하는 예제"
   }
 ]
