@@ -18,3 +18,4 @@
 - [swift-mutex-compound-operation-atomicity](packages/swift-mutex-compound-operation-atomicity/README.md): Synchronization.Mutex로 잔액 같은 공유 상태를 보호할 때 읽기·쓰기 분리로 갱신이 유실되는 지점과, 한 번의 withLock 판단+갱신·트랜잭션 롤백·중첩 잠금 설계를 비교하는 예제
 - [swift-linked-list-recursive-deinit-teardown](packages/swift-linked-list-recursive-deinit-teardown/README.md): 연결 리스트 deinit에서 next를 직접 놓을 때 중첩 해제로 스택이 넘치는 지점과, deinit 없음·next 미접촉·유일성 검사 반복 해제·공유 꼬리·배열 아레나를 비교하는 예제
 - [swift-binary-buffer-unaligned-load-endian-parsing](packages/swift-binary-buffer-unaligned-load-endian-parsing/README.md): UnsafeRawBufferPointer 비정렬 load 트랩·loadUnaligned·네트워크 엔디안·Data 슬라이스 startIndex 버그와 경계 검사 BinaryFrameReader 설계를 비교하는 예제
+- [swift-atomic-file-write-crash-consistency](packages/swift-atomic-file-write-crash-consistency/README.md): Swift 파일 원자적 저장·충돌/부분 쓰기 일관성: in-place truncate·remove-then-move·고정 .tmp 실패 모드와 rename 기반 AtomicFileStore(symlink/fsync/권한·orphan 0)를 비교하는 예제
