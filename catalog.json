@@ -54,5 +54,9 @@
   {
     "folder": "swift-binary-buffer-unaligned-load-endian-parsing",
     "summary": "UnsafeRawBufferPointer 비정렬 load 트랩·loadUnaligned·네트워크 엔디안·Data 슬라이스 startIndex 버그와 경계 검사 BinaryFrameReader 설계를 비교하는 예제"
+  },
+  {
+    "folder": "swift-atomic-file-write-crash-consistency",
+    "summary": "Swift 파일 원자적 저장·충돌/부분 쓰기 일관성: in-place truncate·remove-then-move·고정 .tmp 실패 모드와 rename 기반 AtomicFileStore(symlink/fsync/권한·orphan 0)를 비교하는 예제"
   }
 ]
