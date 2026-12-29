@@ -58,5 +58,9 @@
   {
     "folder": "swift-atomic-file-write-crash-consistency",
     "summary": "Swift 파일 원자적 저장·충돌/부분 쓰기 일관성: in-place truncate·remove-then-move·고정 .tmp 실패 모드와 rename 기반 AtomicFileStore(symlink/fsync/권한·orphan 0)를 비교하는 예제"
+  },
+  {
+    "folder": "swift-lru-cache-eviction-recency-design",
+    "summary": "Swift LRU 캐시 eviction·recency 설계: get 미갱신·order 중복 NaiveArray와 O(n) FixedArray, O(1) 이중 연결 LinkedList(누수·반복 teardown·capacity 정책)를 비교하는 예제"
   }
 ]
