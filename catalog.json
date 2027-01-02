@@ -62,5 +62,9 @@
   {
     "folder": "swift-lru-cache-eviction-recency-design",
     "summary": "Swift LRU 캐시 eviction·recency 설계: get 미갱신·order 중복 NaiveArray와 O(n) FixedArray, O(1) 이중 연결 LinkedList(누수·반복 teardown·capacity 정책)를 비교하는 예제"
+  },
+  {
+    "folder": "swift-substring-search-overlap-kmp-boundary",
+    "summary": "Swift substring 검색 설계: NaiveRestart 겹침 누락·빈 패턴 무한 위험, UTF-8 ByteLevel grapheme 분할·이차 비교, Character KMP failure table·겹침·정규 등가를 비교하는 예제"
   }
 ]
